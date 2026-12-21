@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoachHex — treino de TFT</title>
+<meta name="description" content="CoachHex: assistente de treino gratuito para Teamfight Tactics. Plano de comp antes da partida e análise do seu jogo depois dela.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b111d;--p1:#111a2b;--p2:#162238;--line:#25385a;--ink:#eef3fa;--mute:#9fb0c9;--gold:#f5b82e;--cyan:#2ad0f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+a{color:var(--cyan)}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{border-bottom:1px solid var(--line);background:var(--p1)}
+nav .w{display:flex;align-items:center;gap:12px;height:64px}
+nav b{font-size:21px;font-weight:800}nav b span{color:var(--gold)}
+nav img{width:34px}
+nav a.dl{margin-left:auto;font-weight:600;text-decoration:none}
+.hero{padding:56px 0 40px;background:radial-gradient(900px 420px at 85% 30%,#1b2d4f 0,transparent 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800}
+h1 span{color:var(--gold)}
+.lead{color:var(--mute);font-size:19px;margin:0 0 26px;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#16110a;font-weight:800;padding:14px 24px;border-radius:12px;text-decoration:none;font-size:17px}
+.btn:hover{background:#ffc94d}.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.small{font-size:14px;color:var(--mute);margin-top:12px}
+.shot{border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 60px #0008}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav><div class="w"><img src="emblema.png" alt=""><b>Coach<span>Hex</span></b><a class="dl" href="#baixar">Baixar</a></div></nav>
+<header class="hero"><div class="w">
+  <div>
+    <h1>Melhore no TFT <span>entre</span> uma partida e outra</h1>
+    <p class="lead">Escolha a comp antes de jogar e leve um plano fixo pra partida. Quando ela acabar, o CoachHex mostra onde o seu jogo saiu do plano e o que treinar na próxima.</p>
+    <a class="btn js-dl" href="#baixar">Baixar o CoachHex 3.2</a>
+    <p class="small">Grátis · Windows com Overwolf · Android e iOS em breve</p>
+  </div>
+  <img class="shot" src="plano.jpg" alt="Tela Plano do CoachHex com a comp Deadly Duet, itens com receitas e ritmo de nível">
+</div></header>
+
+<style>
+.how{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step b{display:block;color:var(--gold);font-size:14px;margin-bottom:6px}
+.step h3{margin:0 0 8px;font-size:20px}.step p{margin:0;color:var(--mute)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how"><div class="w">
+  <h2>Como funciona</h2>
+  <div class="steps">
+    <div class="step"><b>Antes da partida</b><h3>Escolha a comp</h3><p>Comps em alta, com campeões, custos, estrelas, itens com receitas e o ritmo de nível de cada estilo de jogo.</p></div>
+    <div class="step"><b>Durante a partida</b><h3>Plano no canto da tela</h3><p>No Windows, um overlay discreto mostra o plano escolhido, sempre igual. As decisões são todas suas.</p></div>
+    <div class="step"><b>Depois da partida</b><h3>Análise do seu jogo</h3><p>Nível, economia, comp final, itens dos carries e vida perdida, comparados ao plano. O coach pode ler o resumo em voz alta.</p></div>
+  </div>
+</div></section>
+
+<style>
+.rev{padding:56px 0;background:var(--p1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rev .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.rev ul{margin:0;padding-left:20px;color:var(--mute)}.rev li{margin-bottom:8px}.rev li b{color:var(--ink)}
+@media(max-width:860px){.rev .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="rev"><div class="w">
+  <img class="shot" src="analise.jpg" alt="Tela Análises do CoachHex com a colocação, lições para a próxima partida e comparação de nível com o plano">
+  <div>
+    <h2>Lições curtas, tiradas do seu jogo</h2>
+    <ul>
+      <li><b>Ritmo de nível:</b> em que estágio você ficou atrás do plano.</li>
+      <li><b>Economia:</b> rodadas sem juros e ouro parado.</li>
+      <li><b>Comp e estrelas:</b> o que faltou fechar.</li>
+      <li><b>Itens:</b> a build dos carries comparada à recomendada.</li>
+      <li><b>Histórico:</b> colocação média, top 4 e resultados por comp.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.rules{padding:56px 0}
+.rules p{color:var(--mute);max-width:52em}
+</style>
+<section class="rules"><div class="w">
+  <h2>Feito dentro das regras da Riot</h2>
+  <p>Durante a partida, o CoachHex mostra só dados fixos, disponíveis antes do jogo. Ele não acompanha oponentes, não mostra aumentos, não dá instruções em tempo real, não lê a memória do jogo e não clica por você. A análise usa apenas os dados da sua própria partida e aparece depois que ela termina.</p>
+</div></section>
+
+<style>
+.get{padding:56px 0;background:linear-gradient(180deg,var(--p2),var(--bg));border-top:1px solid var(--line)}
+.get ol{color:var(--mute);padding-left:22px;max-width:46em}.get li{margin-bottom:6px}
+.note{background:var(--p1);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;color:var(--mute);max-width:46em;margin-top:18px;font-size:15px}
+</style>
+<section class="get" id="baixar"><div class="w">
+  <h2>Baixar</h2>
+  <a class="btn js-dl" href="#">Baixar o CoachHex 3.2 (Overwolf, 1,9 MB)</a>
+  <p class="small"><a class="js-rel" href="#">Todas as versões</a></p>
+  <ol>
+    <li>Instale o <a href="https://www.overwolf.com">Overwolf</a>.</li>
+    <li>Extraia o zip.</li>
+    <li>No Overwolf: Configurações → Sobre → Development options → "Load unpacked extension" e escolha a pasta CoachHex.</li>
+    <li>Clique em "Launch", escolha a comp na aba Plano e jogue.</li>
+  </ol>
+  <p class="note">Versão de teste: por enquanto, o Overwolf só carrega apps instalados assim em contas de desenvolvedor liberadas. Depois da aprovação do Overwolf e da Riot, o CoachHex vai estar na loja do Overwolf com instalação de um clique.</p>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:13px;color:#6f80a0}
+footer p{margin:0 0 6px;max-width:60em}
+</style>
+<footer><div class="w">
+  <p>O CoachHex não é endossado pela Riot Games e não reflete as opiniões da Riot Games nem de ninguém envolvido oficialmente na produção ou gestão das propriedades da Riot Games. Riot Games e todas as propriedades associadas são marcas comerciais ou registradas da Riot Games, Inc.</p>
+  <p>Overwolf é marca da Overwolf Ltd.</p>
+</div></footer>
+
+<script>
+{
+  // Monta os links do GitHub a partir do endereço da página (usuario.github.io/coachhex)
+  const host = location.hostname, m = host.match(/^([^.]+)\.github\.io$/);
+  const repo = (m ? 'https://github.com/' + m[1] : 'https://github.com') + '/' + (location.pathname.split('/')[1] || 'coachhex');
+  const file = repo + '/releases/latest/download/CoachHex-3.2-Overwolf.zip';
+  document.querySelectorAll('.js-dl').forEach((a, i) => { a.href = i === 0 ? '#baixar' : file; });
+  document.querySelectorAll('.js-rel').forEach((a) => { a.href = repo + '/releases'; });
+}
+</script>
+</body>
+</html>

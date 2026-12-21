@@ -20,7 +20,7 @@ const MAX_MATCHES = +process.env.MAX_MATCHES || 800;
 const RATE = +process.env.RATE || 0.8;
 const OUT = process.env.OUT || 'meta';
 const RANKED = 1100;
-const MIN_GAMES = +process.env.MIN_GAMES || 12;
+const MIN_GAMES = +process.env.MIN_GAMES || 20;
 
 // ---------- chamadas à Riot com ritmo controlado ----------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -72,7 +72,9 @@ async function collect() {
 }
 
 // ---------- cálculo ----------
-const patchOf = (v) => { const m = String(v || '').match(/(\d+)\.(\d+)/); return m ? `${m[1]}.${m[2]}` : '?'; };
+// game_version costuma vir como "Version 15.24.xxx ... <Releases/15.24>"; se não vier, usa o set
+const patchOf = (v, info) => { const s = String(v || ''); const m = s.match(/Releases\/(\d+\.\d+)/) || s.match(/(\d+)\.(\d+)/);
+  return m ? (m[2] ? `${m[1]}.${m[2]}` : m[1]) : (info && info.tft_set_number ? `Set ${info.tft_set_number}` : '?'); };
 
 // As 2 sinergias principais do time: maior nível relativo, depois mais unidades. Sinergias únicas (1 unidade) ficam de fora.
 function top2(traits) {
@@ -84,9 +86,10 @@ function top2(traits) {
 function aggregate(matches) {
   // só o patch mais jogado (o atual)
   const byPatch = {};
-  for (const m of matches) byPatch[patchOf(m.info.game_version)] = (byPatch[patchOf(m.info.game_version)] || 0) + 1;
+  for (const m of matches) { const pv = patchOf(m.info.game_version, m.info); byPatch[pv] = (byPatch[pv] || 0) + 1; }
+  console.log('versões vistas:', JSON.stringify(byPatch), 'exemplo:', JSON.stringify(matches[0] && matches[0].info.game_version));
   const patch = Object.entries(byPatch).sort((a, b) => b[1] - a[1])[0]?.[0] || '?';
-  const ms = matches.filter((m) => patchOf(m.info.game_version) === patch);
+  const ms = matches.filter((m) => patchOf(m.info.game_version, m.info) === patch);
   const set = ms[0]?.info.tft_set_number || null;
   const comps = {}, units = {}, augments = {};
   let boards = 0;

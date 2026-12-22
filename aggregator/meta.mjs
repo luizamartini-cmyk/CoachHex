@@ -91,7 +91,7 @@ function aggregate(matches) {
   const patch = Object.entries(byPatch).sort((a, b) => b[1] - a[1])[0]?.[0] || '?';
   const ms = matches.filter((m) => patchOf(m.info.game_version, m.info) === patch);
   const set = ms[0]?.info.tft_set_number || null;
-  const comps = {}, units = {}, augments = {};
+  const comps = {}, units = {};
   let boards = 0;
   for (const m of ms) for (const p of m.info.participants) {
     boards++;
@@ -108,7 +108,6 @@ function aggregate(matches) {
       gu.games++; gu.sum += p.placement;
       for (const it of u.itemNames || []) { const gi = (gu.items[it] ||= { n: 0, sum: 0 }); gi.n++; gi.sum += p.placement; }
     }
-    for (const a of p.augments || []) { const ga = (augments[a] ||= { n: 0, sum: 0 }); ga.n++; ga.sum += p.placement; }
   }
   const lobbies = ms.length;
   const r2 = (x) => Math.round(x * 100) / 100;
@@ -123,8 +122,7 @@ function aggregate(matches) {
   const unitRows = Object.fromEntries(Object.entries(units).filter(([, u]) => u.games >= MIN_GAMES).map(([id, u]) => [id, {
     games: u.games, avg_place: r2(u.sum / u.games),
     items: Object.entries(u.items).filter(([, i]) => i.n >= 8).map(([it, i]) => ({ id: it, games: i.n, avg_place: r2(i.sum / i.n) })).sort((a, b) => b.games - a.games).slice(0, 8) }]));
-  const augRows = Object.entries(augments).filter(([, a]) => a.n >= MIN_GAMES).map(([id, a]) => ({ id, games: a.n, avg_place: r2(a.sum / a.n) })).sort((a, b) => a.avg_place - b.avg_place);
-  return { patch, set, lobbies, boards, comps: compRows, units: unitRows, augments: augRows };
+  return { patch, set, lobbies, boards, comps: compRows, units: unitRows };
 }
 
 // nomes oficiais das sinergias (Data Dragon), pra mostrar "Sinergia A + Sinergia B"
@@ -145,7 +143,8 @@ export async function run() {
   const nm = (id) => names[id] || String(id).replace(/^TFT\d*_/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
   for (const c of agg.comps) c.name = c.traits.map(nm).join(' + ');
   const out = { source: 'Riot Games API (TFT-LEAGUE-V1, TFT-MATCH-V1)', platform: PLATFORM, rank: 'Mestre+', generatedAt: new Date().toISOString(),
-    players: np, matches: agg.lobbies, patch: agg.patch, set: agg.set, comps: agg.comps, units: agg.units, augments: agg.augments };
+    players: np, matches: agg.lobbies, patch: agg.patch, set: agg.set, comps: agg.comps, units: agg.units };
+  // Sem estatísticas de aumentos: a Riot e o Overwolf proíbem mostrar taxa de vitória ou colocação média de aumentos no TFT.
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, `${PLATFORM}.json`), JSON.stringify(out));
   console.log(`OK: ${agg.lobbies} partidas do patch ${agg.patch}, ${agg.comps.length} comps, ${calls} pedidos, ${Math.round((Date.now() - t0) / 1000)} s -> ${OUT}/${PLATFORM}.json`);

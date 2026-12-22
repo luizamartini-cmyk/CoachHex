@@ -42,7 +42,7 @@ h1 span{color:var(--gold)}
   <div>
     <h1>Melhore no TFT <span>entre</span> uma partida e outra</h1>
     <p class="lead">Escolha a comp antes de jogar e leve um plano fixo pra partida. Quando ela acabar, o CoachHex mostra onde o seu jogo saiu do plano e o que treinar na próxima.</p>
-    <a class="btn js-dl" href="#baixar">Baixar o CoachHex 3.2</a>
+    <a class="btn js-dl" href="#baixar">Baixar o CoachHex 3.5</a>
     <p class="small">Grátis · Windows com Overwolf · Android e iOS em breve</p>
   </div>
   <img class="shot" src="plano.jpg" alt="Tela Plano do CoachHex com a comp Deadly Duet, itens com receitas e ritmo de nível">
@@ -60,7 +60,7 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 28px}
 <section class="how"><div class="w">
   <h2>Como funciona</h2>
   <div class="steps">
-    <div class="step"><b>Antes da partida</b><h3>Escolha a comp</h3><p>Comps em alta, com campeões, custos, estrelas, itens com receitas e o ritmo de nível de cada estilo de jogo.</p></div>
+    <div class="step"><b>Antes da partida</b><h3>Escolha a comp</h3><p>Comps que mais dão top 4 em partidas reais de Mestre+ do BR, calculadas todo dia com a API oficial da Riot: campeões, estrelas, itens com receitas e ritmo de nível.</p></div>
     <div class="step"><b>Durante a partida</b><h3>Plano no canto da tela</h3><p>No Windows, um overlay discreto mostra o plano escolhido, sempre igual. As decisões são todas suas.</p></div>
     <div class="step"><b>Depois da partida</b><h3>Análise do seu jogo</h3><p>Nível, economia, comp final, itens dos carries e vida perdida, comparados ao plano. O coach pode ler o resumo em voz alta.</p></div>
   </div>
@@ -102,12 +102,12 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 28px}
 </style>
 <section class="get" id="baixar"><div class="w">
   <h2>Baixar</h2>
-  <a class="btn js-dl" href="#">Baixar o CoachHex 3.2 (Overwolf, 1,9 MB)</a>
+  <a class="btn js-dl" href="#">Baixar o CoachHex 3.5 (Overwolf, 1,5 MB)</a>
   <p class="small"><a class="js-rel" href="#">Todas as versões</a></p>
   <ol>
     <li>Instale o <a href="https://www.overwolf.com">Overwolf</a>.</li>
-    <li>Extraia o zip.</li>
-    <li>No Overwolf: Configurações → Sobre → Development options → "Load unpacked extension" e escolha a pasta CoachHex.</li>
+    <li>Renomeie o arquivo .opk para .zip e extraia numa pasta.</li>
+    <li>No Overwolf: Configurações → Sobre → Development options → "Load unpacked extension" e escolha a pasta extraída (a que tem o manifest.json).</li>
     <li>Clique em "Launch", escolha a comp na aba Plano e jogue.</li>
   </ol>
   <p class="note">Versão de teste: por enquanto, o Overwolf só carrega apps instalados assim em contas de desenvolvedor liberadas. Depois da aprovação do Overwolf e da Riot, o CoachHex vai estar na loja do Overwolf com instalação de um clique.</p>
@@ -127,7 +127,7 @@ footer p{margin:0 0 6px;max-width:60em}
   // Monta os links do GitHub a partir do endereço da página (usuario.github.io/coachhex)
   const host = location.hostname, m = host.match(/^([^.]+)\.github\.io$/);
   const repo = (m ? 'https://github.com/' + m[1] : 'https://github.com') + '/' + (location.pathname.split('/')[1] || 'coachhex');
-  const file = repo + '/releases/latest/download/CoachHex-3.2-Overwolf.zip';
+  const file = repo + '/releases/latest/download/CoachHex-3.5.0.opk';
   document.querySelectorAll('.js-dl').forEach((a, i) => { a.href = i === 0 ? '#baixar' : file; });
   document.querySelectorAll('.js-rel').forEach((a) => { a.href = repo + '/releases'; });
 }
